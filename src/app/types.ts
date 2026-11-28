@@ -12,6 +12,7 @@ export type Page =
   | "no-refund"
   | "contact"
   | "tickets"
+  | "samavesham"
   | "admin";
 
 export interface GalleryPhoto {

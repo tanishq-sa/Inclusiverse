@@ -7,6 +7,7 @@ import GALLERY_PHOTOS_RAW from "../../data/photos.json";
 import GALLERY_EVENTS_RAW from "../../data/events.json";
 import { ImageWithFallback } from "../components/figma/ImageWithFallback";
 import { DonateModal } from "../components/DonateModal";
+import { SamaveshamAnnouncement } from "../components/SamaveshamAnnouncement";
 
 const GALLERY_PHOTOS = GALLERY_PHOTOS_RAW as GalleryPhoto[];
 const GALLERY_EVENTS = GALLERY_EVENTS_RAW as GalleryEvent[];
@@ -24,7 +25,15 @@ const fadeUpItem: Variants = {
   visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: [0.22, 1, 0.36, 1] } },
 };
 
-export function Home({ setPage }: Readonly<{ setPage: (p: Page) => void }>) {
+export function Home({
+  setPage,
+  isEventAnnouncementOpen,
+  setIsEventAnnouncementOpen,
+}: Readonly<{
+  setPage: (p: Page) => void;
+  isEventAnnouncementOpen: boolean;
+  setIsEventAnnouncementOpen: (open: boolean) => void;
+}>) {
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
   const [isSlideshowPaused, setIsSlideshowPaused] = useState(false);
   const [isDonateModalOpen, setIsDonateModalOpen] = useState(false);
@@ -75,6 +84,11 @@ export function Home({ setPage }: Readonly<{ setPage: (p: Page) => void }>) {
 
   return (
     <>
+      <SamaveshamAnnouncement
+        open={isEventAnnouncementOpen}
+        onOpenChange={setIsEventAnnouncementOpen}
+        onViewEvent={() => setPage("samavesham")}
+      />
       <section className="relative overflow-hidden bg-surface py-20 lg:py-32">
         {/* Background decorative glow */}
         <div className="absolute -top-24 -right-24 w-96 h-96 bg-primary/10 rounded-full blur-3xl pointer-events-none animate-pulse" />

@@ -1,4 +1,5 @@
 import { Page } from "../types";
+import { samavesham } from "./samavesham";
 
 export const ALL_PAGES: Page[] = [
   "home",
@@ -14,6 +15,7 @@ export const ALL_PAGES: Page[] = [
   "no-refund",
   "contact",
   "tickets",
+  "samavesham",
   "admin",
 ];
 
@@ -81,6 +83,11 @@ export const PAGE_METADATA: Record<Page, { title: string; description: string }>
     title: "Chhichhore Movie Screening Tickets — Inclusiverse",
     description:
       "Book your tickets for the Chhichhore movie screening on 1st October 2025, 7M–10PM at Actinity Hub. Organised by Inclusiverse, Christ University Lavasa.",
+  },
+  samavesham: {
+    title: `${samavesham.name} — Inclusiverse`,
+    description:
+      `Join Inclusiverse for ${samavesham.name}, a two-day celebration of inclusion and creativity on 5–6 December 2026 at CHRIST University, Pune Lavasa Campus.`,
   },
   admin: {
     title: "Admin Panel — Inclusiverse",

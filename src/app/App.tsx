@@ -4,10 +4,13 @@ import { Skeleton } from "boneyard-js/react";
 
 import { Page } from "./types";
 import { ALL_PAGES, PAGE_METADATA } from "./data/metadata";
+import { samavesham } from "./data/samavesham";
 import { Nav } from "./components/Nav";
 import { Footer } from "./components/Footer";
 
 import { Home } from "./pages/Home";
+
+const eventAnnouncementSeenKey = "inclusiverse:samavesham-2026:announcement-seen";
 
 // Lazy-loaded pages for bundle code-splitting
 const About = lazy(() => import("./pages/About").then((m) => ({ default: m.About })));
@@ -22,6 +25,7 @@ const PrivacyPolicy = lazy(() => import("./pages/legal/PrivacyPolicy").then((m) 
 const CancellationPolicy = lazy(() => import("./pages/legal/CancellationPolicy").then((m) => ({ default: m.CancellationPolicy })));
 const NoRefundPolicy = lazy(() => import("./pages/legal/NoRefundPolicy").then((m) => ({ default: m.NoRefundPolicy })));
 const MovieTicket = lazy(() => import("./pages/MovieTicket").then((m) => ({ default: m.MovieTicket })));
+const Samavesham = lazy(() => import("./pages/Samavesham").then((m) => ({ default: m.Samavesham })));
 const AdminPanel = lazy(() => import("./pages/AdminPanel").then((m) => ({ default: m.AdminPanel })));
 
 function PageFallback() {
@@ -77,6 +81,23 @@ export default function App() {
   const [galleryFilter, setGalleryFilter] = useState(getInitialGalleryFilter);
   const [pageLoading, setPageLoading] = useState(false);
   const [showGetTicketsButton, setShowGetTicketsButton] = useState(false);
+  const [isEventAnnouncementOpen, setIsEventAnnouncementOpen] = useState(() => {
+    if (page !== "home" || Date.now() >= samavesham.promotionEndsAt) return false;
+    try {
+      return window.sessionStorage.getItem(eventAnnouncementSeenKey) === null;
+    } catch {
+      return true;
+    }
+  });
+
+  useEffect(() => {
+    if (!isEventAnnouncementOpen) return;
+    try {
+      window.sessionStorage.setItem(eventAnnouncementSeenKey, "true");
+    } catch {
+      // The app still remembers dismissal while it is mounted.
+    }
+  }, [isEventAnnouncementOpen]);
 
   // Fetch settings — Get Tickets button visibility is tied to ticketsEnabled
   useEffect(() => {
@@ -181,7 +202,11 @@ export default function App() {
   const content = {
     home: (
       <Skeleton name="page-home" loading={pageLoading}>
-        <Home setPage={handleSetPage} />
+        <Home
+          setPage={handleSetPage}
+          isEventAnnouncementOpen={page === "home" && isEventAnnouncementOpen}
+          setIsEventAnnouncementOpen={setIsEventAnnouncementOpen}
+        />
       </Skeleton>
     ),
     about: (
@@ -244,6 +269,7 @@ export default function App() {
         <MovieTicket setPage={handleSetPage} />
       </Skeleton>
     ),
+    samavesham: <Samavesham />,
     admin: (
       <Skeleton name="page-admin" loading={pageLoading}>
         <AdminPanel />

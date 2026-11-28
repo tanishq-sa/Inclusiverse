@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Menu, X, Ticket } from "lucide-react";
 import { m, AnimatePresence } from "motion/react";
 import { Page } from "../types";
+import { BrandLogo } from "./BrandLogo";
 
 export function Nav({
   page,
@@ -47,18 +48,10 @@ export function Nav({
           <button
             type="button"
             onClick={() => setPage("home")}
-            className="flex items-center gap-3 group focus:outline-none"
+            aria-label="Inclusiverse home"
+            className="cursor-pointer rounded-md text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-focus"
           >
-            <m.img
-              src="/inclusiverse-logo.png"
-              alt="Inclusiverse Logo"
-              whileHover={{ rotate: 8, scale: 1.08 }}
-              whileTap={{ scale: 0.95 }}
-              className="w-12 h-12 object-contain drop-shadow-sm"
-            />
-            <span className="font-display font-bold text-2xl tracking-tight text-primary">
-              Inclusiverse
-            </span>
+            <BrandLogo />
           </button>
 
           <div className="hidden md:flex items-center space-x-8">

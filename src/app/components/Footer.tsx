@@ -1,6 +1,7 @@
 import React from "react";
 import { Heart, ChevronRight, MapPin, ExternalLink, Mail, InstagramIcon, LinkedinIcon } from "lucide-react";
 import { Page } from "../types";
+import { BrandLogo } from "./BrandLogo";
 
 export function Footer({ setPage }: Readonly<{ setPage: (p: Page) => void }>) {
   return (
@@ -12,16 +13,10 @@ export function Footer({ setPage }: Readonly<{ setPage: (p: Page) => void }>) {
             <button
               type="button"
               onClick={() => setPage("home")}
-              className="flex items-center gap-3 group text-left focus:outline-none cursor-pointer"
+              aria-label="Inclusiverse home"
+              className="block cursor-pointer rounded-md focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-white"
             >
-              <img
-                src="/inclusiverse-logo.png"
-                alt="Inclusiverse Logo"
-                className="w-10 h-10 object-contain drop-shadow-md"
-              />
-              <span className="font-display font-bold text-2xl tracking-tight text-white">
-                Inclusiverse
-              </span>
+              <BrandLogo />
             </button>
             <p className="text-gray-400 max-w-md text-sm leading-relaxed">
               A student-led initiative dedicated to creating joyful, barrier-free, and empowering
