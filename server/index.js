@@ -3,6 +3,7 @@ const express = require("express");
 const cors = require("cors");
 const mongoose = require("mongoose");
 const rateLimit = require("express-rate-limit");
+const helmet = require("helmet");
 
 const bookingsRouter = require("./routes/bookings");
 
@@ -10,6 +11,8 @@ const app = express();
 const PORT = process.env.PORT || 4000;
 
 // ─── Security & Rate Limiting ────────────────────────────────────────────────
+app.use(helmet());
+
 // Trust the Vercel/Cloudflare proxy so we get the real client IP for rate limiting
 app.set("trust proxy", 1);
 
