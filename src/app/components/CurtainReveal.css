@@ -1,0 +1,149 @@
+html:has(.curtain-reveal[open]) {
+  overflow: hidden;
+}
+
+.curtain-reveal {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  overflow: hidden;
+  background: transparent;
+}
+
+.curtain-reveal[open] {
+  display: grid;
+  place-items: center;
+}
+
+.curtain-reveal::backdrop {
+  background: transparent;
+}
+
+.curtain-reveal__panel {
+  position: absolute;
+  inset-block: 0;
+  width: 50%;
+  pointer-events: none;
+}
+
+.curtain-reveal__panel--left {
+  left: 0;
+  --curtain-sway: 5deg;
+}
+
+.curtain-reveal__panel--right {
+  right: 0;
+  scale: -1 1;
+  --curtain-sway: 3.5deg;
+}
+
+.curtain-reveal__fabric {
+  position: relative;
+  height: 100%;
+  background:
+    radial-gradient(ellipse at 68% 18%, #ef626b46, transparent 68%),
+    linear-gradient(180deg, #21030bd9, transparent 16%, #2400084d 80%, #1e020db3),
+    linear-gradient(90deg, #29020d 0%, #6d1027 13%, #ac344b 25%, #841a33 31%, #49081c 47%, #350511 56%, #681027 69%, #90223a 78%, #570b21 92%, #29020d 100%)
+      right top / clamp(4rem, 12vw, 13rem) 100% repeat-x;
+  box-shadow: inset -0.6rem 0 0.9rem -0.55rem #170207;
+  transform-origin: top left;
+}
+
+.curtain-reveal__fabric::after {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 48%, #ff939924 72%, transparent 90%);
+  content: "";
+  opacity: 0;
+}
+
+.curtain-reveal[data-opening="true"] .curtain-reveal__fabric {
+  animation: curtain-draw var(--curtain-duration) both;
+}
+
+.curtain-reveal[data-opening="true"] .curtain-reveal__fabric::after {
+  animation: curtain-sheen var(--curtain-duration) both;
+}
+
+@keyframes curtain-draw {
+  0% {
+    transform: translateX(0) scaleX(1) skewX(0deg);
+    animation-timing-function: cubic-bezier(0.5, 0.05, 0.7, 0.55);
+  }
+
+  14% {
+    transform: translateX(-3%) scaleX(0.97) skewX(calc(var(--curtain-sway) * 0.45));
+    animation-timing-function: cubic-bezier(0.3, 0.38, 0.62, 0.72);
+  }
+
+  42% {
+    transform: translateX(-22%) scaleX(0.83) skewX(var(--curtain-sway));
+    animation-timing-function: linear;
+  }
+
+  75% {
+    transform: translateX(-44%) scaleX(0.67) skewX(calc(var(--curtain-sway) * 0.75));
+    animation-timing-function: cubic-bezier(0.3, 0.45, 0.73, 0.85);
+  }
+
+  100% {
+    transform: translateX(-57%) scaleX(0.53) skewX(0deg);
+  }
+}
+
+@keyframes curtain-sheen {
+  0%, 100% {
+    opacity: 0;
+  }
+
+  48% {
+    opacity: 1;
+  }
+}
+
+.curtain-reveal__button {
+  position: relative;
+  max-width: 100%;
+  padding: 0.65em 1.35em;
+  border: 1px solid #fff2db;
+  border-radius: 999px;
+  background: #fff2db;
+  color: #36101a;
+  box-shadow: 0 0.4rem 1.75rem #23000980;
+  font-size: clamp(1.5rem, 4vw, 3.5rem);
+  font-weight: 700;
+  line-height: 1.2;
+  cursor: pointer;
+  transition: opacity 180ms ease-out;
+}
+
+.curtain-reveal__button:hover {
+  background: #fffaf1;
+}
+
+.curtain-reveal__button:focus-visible {
+  outline: 3px solid #fff2db;
+  outline-offset: 6px;
+}
+
+.curtain-reveal[data-opening="true"] .curtain-reveal__button {
+  opacity: 0;
+  cursor: default;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .curtain-reveal[data-opening="true"] .curtain-reveal__fabric,
+  .curtain-reveal[data-opening="true"] .curtain-reveal__fabric::after {
+    animation: none;
+  }
+
+  .curtain-reveal__button {
+    transition: none;
+  }
+}

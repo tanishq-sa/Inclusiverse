@@ -1,10 +1,11 @@
-import React, { useState, useEffect, Suspense, lazy } from "react";
+import React, { useState, useEffect, useRef, useCallback, Suspense, lazy } from "react";
 import { LazyMotion, domAnimation, m, AnimatePresence } from "motion/react";
 import { Skeleton } from "boneyard-js/react";
 
 import { Page } from "./types";
 import { ALL_PAGES, PAGE_METADATA } from "./data/metadata";
 import { samavesham } from "./data/samavesham";
+import { CurtainReveal } from "./components/CurtainReveal";
 import { Nav } from "./components/Nav";
 import { Footer } from "./components/Footer";
 
@@ -77,12 +78,22 @@ function getInitialGalleryFilter(): string {
 
 export default function App() {
   const [page, setPage] = useState<Page>(getInitialPage);
+  const [isRevealMode] = useState(() => (
+    page === "home" && typeof window !== "undefined"
+    && new URLSearchParams(window.location.search).get("reveal") === "1"
+  ));
+  const [isCurtainOpen, setIsCurtainOpen] = useState(isRevealMode);
+  const mainRef = useRef<HTMLElement>(null);
+  const finishReveal = useCallback(() => {
+    setIsCurtainOpen(false);
+    mainRef.current?.focus({ preventScroll: true });
+  }, []);
   const [isDyslexic, setIsDyslexic] = useState(false);
   const [galleryFilter, setGalleryFilter] = useState(getInitialGalleryFilter);
   const [pageLoading, setPageLoading] = useState(false);
   const [showGetTicketsButton, setShowGetTicketsButton] = useState(false);
   const [isEventAnnouncementOpen, setIsEventAnnouncementOpen] = useState(() => {
-    if (page !== "home" || Date.now() >= samavesham.promotionEndsAt) return false;
+    if (isRevealMode || page !== "home" || Date.now() >= samavesham.promotionEndsAt) return false;
     try {
       return window.sessionStorage.getItem(eventAnnouncementSeenKey) === null;
     } catch {
@@ -157,6 +168,7 @@ export default function App() {
       url.searchParams.delete("filter");
     } else {
       url.searchParams.set("page", p);
+      if (isRevealMode) url.searchParams.delete("reveal");
       if (p === "gallery" && explicitGalleryFilter && explicitGalleryFilter !== "All") {
         url.searchParams.set("filter", explicitGalleryFilter);
       } else if (p !== "gallery") {
@@ -291,7 +303,7 @@ export default function App() {
           toggleDyslexic={toggleDyslexic}
           showGetTicketsButton={showGetTicketsButton}
         />
-        <main className="flex-grow">
+        <main ref={mainRef} tabIndex={isRevealMode ? -1 : undefined} className="flex-grow">
           <AnimatePresence mode="wait">
             <m.div
               key={page}
@@ -308,6 +320,9 @@ export default function App() {
         </main>
         <Footer setPage={handleSetPage} />
       </div>
+      {page === "home" && isCurtainOpen && (
+        <CurtainReveal onReveal={finishReveal} />
+      )}
     </LazyMotion>
   );
 }
